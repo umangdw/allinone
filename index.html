@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Tools Management Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header__content">
+            <h1 class="header__title">AI Tools Management Dashboard</h1>
+            <div class="header__actions">
+                <button class="btn btn--primary" id="exportBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                    </svg>
+                    Export
+                </button>
+                <button class="btn btn--primary" id="addToolBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
+                    Add New Tool
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar__section">
+                <h3 class="sidebar__title">Categories</h3>
+                <nav class="sidebar__nav" id="categoryNav">
+                    <!-- Categories will be populated by JavaScript -->
+                </nav>
+            </div>
+            
+            <div class="sidebar__section">
+                <h3 class="sidebar__title">Quick Stats</h3>
+                <div class="stats-mini">
+                    <div class="stat-item">
+                        <div class="stat-item__value" id="totalToolsCount">0</div>
+                        <div class="stat-item__label">Total Tools</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-item__value" id="activeToolsCount">0</div>
+                        <div class="stat-item__label">Active</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar__section">
+                <h3 class="sidebar__title">Recent Activity</h3>
+                <div class="recent-activity" id="recentActivity">
+                    <!-- Recent activity will be populated by JavaScript -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Search and Stats -->
+            <div class="content-header">
+                <div class="search-section">
+                    <div class="search-container">
+                        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.35-4.35"/>
+                        </svg>
+                        <input type="text" id="searchInput" class="search-input" placeholder="Search AI tools...">
+                    </div>
+                </div>
+
+                <div class="stats-overview">
+                    <div class="stat-card">
+                        <div class="stat-card__icon stat-card__icon--primary">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 19c-5 0-8-3-8-8s3-8 8-8 8 3 8 8-3 8-8 8z"/>
+                                <path d="M17 17h4v4"/>
+                                <path d="M21 17c0-5-3-8-8-8"/>
+                            </svg>
+                        </div>
+                        <div class="stat-card__content">
+                            <div class="stat-card__value" id="dashboardTotalTools">0</div>
+                            <div class="stat-card__label">Total Tools</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-card__icon stat-card__icon--success">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                                <polyline points="22,4 12,14.01 9,11.01"/>
+                            </svg>
+                        </div>
+                        <div class="stat-card__content">
+                            <div class="stat-card__value" id="dashboardActiveTools">0</div>
+                            <div class="stat-card__label">Active Tools</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-card__icon stat-card__icon--info">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"/>
+                                <path d="M8 21v-4a2 2 0 012-2h4a2 2 0 012 2v4"/>
+                            </svg>
+                        </div>
+                        <div class="stat-card__content">
+                            <div class="stat-card__value" id="dashboardCategories">0</div>
+                            <div class="stat-card__label">Categories</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-card__icon stat-card__icon--warning">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12,6 12,12 16,14"/>
+                            </svg>
+                        </div>
+                        <div class="stat-card__content">
+                            <div class="stat-card__value" id="dashboardRecentlyAdded">0</div>
+                            <div class="stat-card__label">Recently Added</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tools Grid -->
+            <div class="tools-section">
+                <div class="tools-header">
+                    <h2 class="tools-title" id="toolsTitle">All AI Tools</h2>
+                    <div class="tools-actions">
+                        <select class="form-control" id="sortSelect">
+                            <option value="name">Sort by Name</option>
+                            <option value="category">Sort by Category</option>
+                            <option value="dateAdded">Sort by Date Added</option>
+                            <option value="lastUsed">Sort by Last Used</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="tools-grid" id="toolsGrid">
+                    <!-- Tools will be populated by JavaScript -->
+                </div>
+
+                <div class="empty-state hidden" id="emptyState">
+                    <div class="empty-state__icon">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.35-4.35"/>
+                        </svg>
+                    </div>
+                    <h3 class="empty-state__title">No tools found</h3>
+                    <p class="empty-state__description">Try adjusting your search or filter criteria</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Tool Modal -->
+    <div class="modal hidden" id="toolModal">
+        <div class="modal__overlay" id="modalOverlay"></div>
+        <div class="modal__content">
+            <div class="modal__header">
+                <h3 class="modal__title" id="modalTitle">Add New Tool</h3>
+                <button class="modal__close" id="modalClose">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <form class="modal__form" id="toolForm">
+                <div class="form-group">
+                    <label class="form-label" for="toolName">Tool Name *</label>
+                    <input type="text" id="toolName" class="form-control" required>
+                    <div class="form-error" id="toolNameError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="toolUrl">URL *</label>
+                    <input type="url" id="toolUrl" class="form-control" required>
+                    <div class="form-error" id="toolUrlError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="toolCategory">Category *</label>
+                    <select id="toolCategory" class="form-control" required>
+                        <option value="">Select Category</option>
+                        <option value="AI Assistants">AI Assistants</option>
+                        <option value="Content Creation">Content Creation</option>
+                        <option value="Design">Design</option>
+                        <option value="Development">Development</option>
+                        <option value="Marketing">Marketing</option>
+                        <option value="Productivity">Productivity</option>
+                        <option value="Research">Research</option>
+                        <option value="Video/Audio">Video/Audio</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <div class="form-error" id="toolCategoryError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="toolDescription">Description</label>
+                    <textarea id="toolDescription" class="form-control" rows="3" placeholder="Brief description of the tool..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Status</label>
+                    <div class="toggle-container">
+                        <input type="checkbox" id="toolStatus" class="toggle-input" checked>
+                        <label for="toolStatus" class="toggle-label">
+                            <span class="toggle-button"></span>
+                            <span class="toggle-text">Active</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="modal__actions">
+                    <button type="button" class="btn btn--outline" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn btn--primary" id="saveBtn">Save Tool</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal hidden" id="deleteModal">
+        <div class="modal__overlay" id="deleteModalOverlay"></div>
+        <div class="modal__content modal__content--small">
+            <div class="modal__header">
+                <h3 class="modal__title">Delete Tool</h3>
+            </div>
+            <div class="modal__body">
+                <p>Are you sure you want to delete "<span id="deleteToolName"></span>"? This action cannot be undone.</p>
+            </div>
+            <div class="modal__actions">
+                <button type="button" class="btn btn--outline" id="cancelDeleteBtn">Cancel</button>
+                <button type="button" class="btn btn--primary" id="confirmDeleteBtn" style="background-color: var(--color-error);">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Toast -->
+    <div class="toast hidden" id="successToast">
+        <div class="toast__content">
+            <svg class="toast__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                <polyline points="22,4 12,14.01 9,11.01"/>
+            </svg>
+            <span class="toast__message" id="toastMessage"></span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
